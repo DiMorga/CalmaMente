@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.calmamente.controller.MainController"
+      spacing="12" prefWidth="1120" prefHeight="600" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+    <Label text="CalmaMente" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox spacing="8" prefWidth="350" minWidth="350">
+            <Label text="Datos del proceso" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="115"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Código (CAL-###)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="Ej: CAL-104" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Solicitante" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <HBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                    <ComboBox fx:id="cbSolicitante" promptText="Seleccione" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="+" onAction="#onNuevoSolicitante"/>
+                </HBox>
+                <Label text="Enfoque" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtEnfoque" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Sesiones (1-40)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtSesiones" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Tarifa base ($)" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTarifa" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <Label text="Estado" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Separator/>
+            <Label text="Acompañamiento Individual" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="115"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Modalidad" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbModalidad" promptText="Seleccione" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Frecuencia (días)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtFrecuencia" promptText="1 a 30" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Separator/>
+            <Label text="Taller Grupal" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="115"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Cupo máximo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCupo" promptText="4 a 30" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Material apoyo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbMaterial" promptText="Seleccione" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Separator/>
+            <HBox spacing="8">
+                <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true" prefWidth="135" onAction="#onRegistrar"/>
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+            </HBox>
+        </VBox>
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <HBox spacing="8">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código, tipo, solicitante o enfoque..." HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="cbFiltroEstado" prefWidth="150"/>
+            </HBox>
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="80"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="155"/>
+                    <TableColumn fx:id="colSolicitante" text="Solicitante" prefWidth="135"/>
+                    <TableColumn fx:id="colEnfoque" text="Enfoque" prefWidth="120"/>
+                    <TableColumn fx:id="colSesiones" text="Ses." prefWidth="45"/>
+                    <TableColumn fx:id="colHoras" text="Horas" prefWidth="55"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
+                    <TableColumn fx:id="colCosto" text="Costo total" prefWidth="95"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
